@@ -1,43 +1,60 @@
 # The Algorithmic Horizon
 
-A one-page informative website arguing for proactive AI regulation. Built for ENGL 102 "Public Turn" project.
+A one-page informational website that makes the case for proactive AI
+regulation. I built it for the ENGL 102 "Public Turn" project.
 
 ## Structure
 
-- `index.html` — Single-page site with hero + 4 argument sections + footer
-- `styles.css` — Editorial-authority design system (Fraunces + IBM Plex Sans, warm paper palette, Signal-orange accent)
-- `script.js` — Navigation, reveal effects, lazy charts, modal interactions, and interactive widgets
-- `vercel.json` — Static deployment config
+- `index.html`: the single page, with a hero, 4 argument sections, and a footer
+- `styles.css`: the design system, going for an editorial, authoritative look
+  (Fraunces + IBM Plex Sans, a warm paper palette, and a signal-orange accent)
+- `script.js`: navigation, reveal effects, lazy-loaded charts, modals, and the
+  interactive widgets
+- `vercel.json`: static deployment config
 
-## Implemented Interactive Features
+## Interactive features
 
-- Sticky progress bar and chapter-dot navigation synced to scroll position
-- Animated hero particle field, horizon SVG visual, and reduced-motion fallbacks
-- Infinite news ticker with article modal deep-dives and chart embeds
-- Lazy-loaded Chart.js visualizations for workforce, education, and infrastructure data
-- Job-risk analyzer with deterministic scoring and keyboard submit support
-- Hallucination case-study modal dialogs and focus/scroll lock handling
-- Matrix-rain background and live resource-consumption counters in the action section
-- Turing-test mini-game with round tracking and restart flow
+- Sticky progress bar and chapter-dot navigation that stay in sync with your
+  scroll position
+- Animated particle field in the hero, a horizon SVG, and fallbacks for reduced
+  motion
+- News ticker that loops forever, with article modals that go deeper and embed
+  charts
+- Chart.js charts for workforce, education, and infrastructure data, loaded
+  lazily
+- Job-risk analyzer with deterministic scoring that you can submit from the
+  keyboard
+- Modal dialogs for the hallucination case studies, with focus and scroll
+  locking
+- Matrix-rain background and live resource-use counters in the action section
+- A small Turing-test game with round tracking and a restart
 
-## Content Sections
+## Content sections
 
-1. **Workforce Disruption** — Automation exposure + hiring-bias case (Amazon 2018)
-2. **Educational Dilemma** — Cognitive-struggle argument + AI-detection false positives
-3. **Societal Risks** — Synthetic-media misinformation + AI compute concentration
-4. **The Turn** — Three policy principles: Transparency, Human-in-the-Loop, Inclusive Policy Making
+1. Workforce Disruption: exposure to automation, and the Amazon hiring-bias case
+   (2018)
+2. Educational Dilemma: the argument that learning needs cognitive struggle, and
+   false positives from AI detectors
+3. Societal Risks: misinformation from synthetic media, and how concentrated AI
+   compute is
+4. The Turn: three policy principles (Transparency, Human-in-the-Loop, Inclusive
+   Policy Making)
 
-## Local Preview
+## Local preview
 
-Open `index.html` in a browser. No build step or package install is required for local preview.
+Open `index.html` in a browser. There's no build step and nothing to install for
+a local preview.
 
-## Dependencies and Runtime Notes
+## Dependencies and runtime notes
 
-- Primary runtime dependency: [Chart.js CDN](https://cdn.jsdelivr.net/npm/chart.js) loaded in `index.html`
-- Typography dependency: Google Fonts (`Fraunces`, `IBM Plex Sans`, `IBM Plex Mono`)
-- All other behavior is vanilla HTML/CSS/JavaScript (no framework or bundler)
-- If third-party CDNs are blocked, charts/fonts gracefully degrade but core content remains available
+- The main runtime dependency is [Chart.js from its CDN](https://cdn.jsdelivr.net/npm/chart.js),
+  loaded in `index.html`
+- Fonts come from Google Fonts (`Fraunces`, `IBM Plex Sans`, `IBM Plex Mono`)
+- Everything else is plain HTML/CSS/JavaScript, with no framework or bundler
+- If third-party CDNs are blocked, the charts and fonts degrade, but the core
+  content is still there
 
 ## Deployment
 
-Static site, deploys directly to Vercel via the connector — no framework, no build.
+It's a static site, so it deploys straight to Vercel through the connector. No
+framework and no build.
