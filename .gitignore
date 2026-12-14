@@ -8,3 +8,11 @@ Thumbs.db
 *.tmp
 *.swp
 *.swo
+
+# project-scaffold
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+.claude/settings.local.json
+.hnic/
