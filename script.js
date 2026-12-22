@@ -1045,9 +1045,9 @@
         }
         hash = Math.abs(hash);
         
-        const stemWords = ['engineer', 'software', 'code', 'developer', 'science', 'physics', 'math', 'cyber', 'data', 'biology', 'chemistry', 'technology', 'engineering', 'cybersecurity', 'medicine', 'medical', 'med'];
-        const nonStemWords = ['english', 'history', 'philosophy', 'sociology', 'art', 'music', 'theater', 'communication', 'literature', 'writing', 'linguistics', 'gender', 'humanities', 'anthropology', 'psychology', 'teacher'];
-        const manualLabor = ['plumber', 'electrician', 'trade', 'carpenter', 'welder', 'mechanic', 'construction'];
+        const stemWords = ['engineer', 'software', 'code', 'coder', 'coding', 'programmer', 'developer', 'science', 'physics', 'math', 'mathematics', 'mathematician', 'cyber', 'data', 'biology', 'biologist', 'biomedical', 'chemistry', 'chemist', 'scientist', 'physicist', 'technology', 'engineering', 'cybersecurity', 'medicine', 'medical', 'med'];
+        const nonStemWords = ['english', 'history', 'philosophy', 'sociology', 'art', 'artist', 'music', 'musician', 'writer', 'historian', 'theater', 'communication', 'literature', 'writing', 'linguistics', 'gender', 'humanities', 'anthropology', 'psychology', 'teacher'];
+        const manualLabor = ['plumber', 'electrician', 'trade', 'tradesman', 'carpenter', 'welder', 'mechanic', 'construction'];
 
         // Whole-word match (optional plural) so 'art' does not match 'smart' or 'med' 'media'.
         const hasWord = (w) => new RegExp('\\b' + w + '(s|es)?\\b').test(job);
