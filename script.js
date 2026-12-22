@@ -1045,13 +1045,15 @@
         }
         hash = Math.abs(hash);
         
-        const stemWords = ['engineer', 'software', 'code', 'developer', 'science', 'physics', 'math', 'cyber', 'data', 'biology', 'chemistry', 'technology', 'med'];
-        const nonStemWords = ['english', 'history', 'philosophy', 'sociology', 'art', 'music', 'theater', 'communication', 'literature', 'writing', 'linguistics', 'gender', 'humanities', 'anthropology', 'psychology', 'teacher'];
-        const manualLabor = ['plumber', 'electrician', 'trade', 'carpenter', 'welder', 'mechanic', 'construction'];
+        const stemWords = ['engineer', 'software', 'code', 'coder', 'coding', 'programmer', 'developer', 'science', 'physics', 'math', 'mathematics', 'mathematician', 'cyber', 'data', 'biology', 'biologist', 'biomedical', 'chemistry', 'chemist', 'scientist', 'physicist', 'technology', 'engineering', 'cybersecurity', 'medicine', 'medical', 'med'];
+        const nonStemWords = ['english', 'history', 'philosophy', 'sociology', 'art', 'artist', 'music', 'musician', 'writer', 'historian', 'theater', 'communication', 'literature', 'writing', 'linguistics', 'gender', 'humanities', 'anthropology', 'psychology', 'teacher'];
+        const manualLabor = ['plumber', 'electrician', 'trade', 'tradesman', 'carpenter', 'welder', 'mechanic', 'construction'];
 
-        let isStem = stemWords.some(w => job.includes(w));
-        let isNonStem = nonStemWords.some(w => job.includes(w));
-        let isLabor = manualLabor.some(w => job.includes(w));
+        // Whole-word match (optional plural) so 'art' does not match 'smart' or 'med' 'media'.
+        const hasWord = (w) => new RegExp('\\b' + w + '(s|es)?\\b').test(job);
+        let isStem = stemWords.some(hasWord);
+        let isNonStem = nonStemWords.some(hasWord);
+        let isLabor = manualLabor.some(hasWord);
 
         if (isLabor) {
           riskScore = (hash % 15) + 5; // 5-20%
@@ -1064,7 +1066,7 @@
         }
         
         // Ensure english is always cooked
-        if (job.includes('english')) {
+        if (hasWord('english')) {
           riskScore = Math.max(riskScore, 95);
         }
 
